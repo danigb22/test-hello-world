@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Gallery | Portfólio</title>
+
+    <!-- Bootstrap 5 (CSS) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Nosso CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- =======================
+        HEADER
+======================= -->
+<header class="navbar border-bottom bg-body-tertiary px-3 py-2">
+    <div class="container-fluid gap-3">
+
+        <span class="navbar-brand logo">CAR GALLERY</span>
+
+        <!-- Busca -->
+        <input id="busca" class="form-control flex-grow-1 busca" type="search" placeholder="Pesquisar projetos...">
+
+        <div class="d-flex gap-2">
+            <!-- Botão de tema claro/escuro -->
+            <button id="btnTema" class="btn btn-outline-secondary" title="Alternar tema">
+                <i class="bi bi-sun"></i>
+            </button>
+
+            <!-- Botão que abre o modal (Bootstrap faz isso sozinho com data-bs-*) -->
+            <button class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalContato">
+                Entrar em Contato
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<!-- =======================
+        CONTEÚDO
+======================= -->
+<main class="container-fluid">
+    <div class="row h-100">
+
+        <!-- SIDEBAR: lista de projetos -->
+        <aside class="col-md-3 col-lg-2 border-end bg-body-tertiary p-3 d-none d-md-block">
+
+            <h5 class="mb-3">Carros e veiculos</h5>
+
+            <!--
+                Cada projeto guarda seus dados nos atributos data-*:
+                data-image = imagem | data-desc = descrição | data-link = link do projeto
+                Cada data-link aponta para a página de descrição na pasta projetos/.
+            -->
+            <ul id="projetos" class="list-group">
+
+                <li class="list-group-item list-group-item-action active"
+                    data-image="img/satsuma.png"
+                    data-desc="O carro mais lindo da Finlândia."
+                    data-link="https://my-summer-car.fandom.com/wiki/Satsuma_AMP">
+                    Satsuma
+                </li>
+
+                <li class="list-group-item list-group-item-action"
+                    data-image="img/Hayosiko-uncle.png"
+                    data-desc="Van do tio, cabe de tudo nela."
+                    data-link="https://my-summer-car.fandom.com/wiki/Hayosiko_Pace">
+                    Hayosiko Pace
+                </li>
+
+                <li class="list-group-item list-group-item-action"
+                    data-image="img/Gifu.png"
+                    data-desc="Caminhão do tio, ele deu pra gente depois que perdeu a carteira."
+                    data-link="https://my-summer-car.fandom.com/wiki/Gifu">
+                    Gifu
+                </li>
+
+                <li class="list-group-item list-group-item-action"
+                    data-image="img/Ferndale.png"
+                    data-desc="O carro do Mecânico, quando peço um dele serviço ele me empresta."
+                    data-link="https://my-summer-car.fandom.com/wiki/Burnet_Ferndale">
+                    Ferndale
+                </li>
+
+            </ul>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <section class="col-md-9 col-lg-10 p-3 d-flex flex-column gap-3 conteudo">
+
+            <!-- Projeto em destaque -->
+            <div class="featured rounded-4">
+
+                <img id="featuredImage" src="img/Satsuma.png" alt="Projeto em destaque">
+
+                <div class="overlay">
+                    <h2 id="featuredTitle">Satsuma</h2>
+                    <p id="featuredDesc" class="mb-2">O carro mais lindo da Finlândia.</p>
+
+                    <a id="featuredLink" href="https://my-summer-car.fandom.com/wiki/Satsuma_AMP" class="btn btn-light btn-sm">
+                        <i class="bi bi-box-arrow-up-right"></i> Ver projeto
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Miniaturas (data-index liga cada miniatura ao projeto da lista) -->
+            <div class="gallery">
+                <img data-index="0" src="img/Satsuma.png"         alt="Satsuma" class="active">
+                <img data-index="1" src="img/Hayosiko-uncle.png"  alt="Hayosiko">
+                <img data-index="2" src="img/Gifu.png"            alt="Gifu">
+                <img data-index="3" src="img/Ferndale.png"        alt="Ferndale">
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<!-- =======================
+        MODAL (Bootstrap)
+======================= -->
+<div class="modal fade" id="modalContato" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Entre em Contato</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <form id="formContato" class="modal-body d-flex flex-column gap-3">
+                <input type="text"  class="form-control" placeholder="Nome" required>
+                <input type="email" class="form-control" placeholder="Email" required>
+                <textarea class="form-control" rows="4" placeholder="Mensagem" required></textarea>
+                <button type="submit" class="btn btn-secondary w-100">Enviar</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5 (JS) - necessário para o modal funcionar -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Nosso JS -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
